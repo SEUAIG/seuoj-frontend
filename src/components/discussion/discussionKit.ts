@@ -1,6 +1,7 @@
-import { format, formatDistanceToNowStrict } from "date-fns";
+import { formatDistanceToNowStrict } from "date-fns";
 import { zhCN } from "date-fns/locale";
 import { parseTime } from "@/components/contest/contestKit";
+import { formatBeijing } from "@/lib/serverTime";
 
 /** 相对时间（「3 小时前」）和悬停显示的完整时间 */
 export function timeAgo(s?: string | null) {
@@ -10,7 +11,7 @@ export function timeAgo(s?: string | null) {
   const fresh = Date.now() - d.getTime() < 60_000;
   return {
     text: fresh ? "刚刚" : formatDistanceToNowStrict(d, { addSuffix: true, locale: zhCN }),
-    title: format(d, "yyyy-MM-dd HH:mm:ss"),
+    title: formatBeijing(d, "yyyy-MM-dd HH:mm:ss"),
   };
 }
 

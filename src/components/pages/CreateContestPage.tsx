@@ -39,6 +39,7 @@ import {
 import { useSaveShortcut } from "@/hooks/useSaveShortcut";
 import { useQueryClient } from "@tanstack/react-query";
 import { MarkdownImageTextarea } from "@/components/common/MarkdownImageTextarea";
+import { beijingNow } from "@/lib/serverTime";
 
 const MonacoEditor = lazy(() => import("@monaco-editor/react"));
 const contestFormSchema = z
@@ -193,7 +194,7 @@ export default function CreateContestPage() {
                             const [hours, minutes] = e.target.value
                               .split(":")
                               .map(Number);
-                            const newDate = new Date(field.value || new Date());
+                            const newDate = new Date(field.value || beijingNow());
                             newDate.setHours(hours);
                             newDate.setMinutes(minutes);
                             field.onChange(newDate);
@@ -248,7 +249,7 @@ export default function CreateContestPage() {
                             const [hours, minutes] = e.target.value
                               .split(":")
                               .map(Number);
-                            const newDate = new Date(field.value || new Date());
+                            const newDate = new Date(field.value || beijingNow());
                             newDate.setHours(hours);
                             newDate.setMinutes(minutes);
                             field.onChange(newDate);

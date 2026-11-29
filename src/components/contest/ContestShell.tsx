@@ -15,6 +15,7 @@ import {
   useContestNotices,
   useSeen,
 } from "./noticeKit";
+import { formatBeijing } from "@/lib/serverTime";
 
 export type ContestTab =
   | "overview"
@@ -48,12 +49,12 @@ function useNow(intervalMs = 1000) {
 function useClock(start: Date | null, end: Date | null) {
   const now = useNow();
   if (!start || !end) return { text: "", tip: "", ratio: 0, hot: false, muted: true };
-  const span = `${format(start, "MM-dd HH:mm")} – ${format(end, "MM-dd HH:mm")}`;
+  const span = `${formatBeijing(start, "MM-dd HH:mm")} – ${formatBeijing(end, "MM-dd HH:mm")}`;
   const total = end.getTime() - start.getTime();
   if (now < start.getTime()) {
     const left = (start.getTime() - now) / 1000;
     return {
-      text: left > 86400 ? format(start, "MM-dd HH:mm") : hms(left),
+      text: left > 86400 ? formatBeijing(start, "MM-dd HH:mm") : hms(left),
       tip: `距开始 · ${span}`,
       ratio: 0,
       hot: false,

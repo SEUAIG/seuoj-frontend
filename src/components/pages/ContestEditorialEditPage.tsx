@@ -14,6 +14,7 @@ import { fileSize } from "@/components/contest/editorialKit";
 import useQueryToGetContestDetail from "@/hooks/useQueryToGetContestDetail";
 import { deleteContestEditorial, getContestDiscussion, saveContestEditorial } from "@/services/Contest/discussion";
 import { uploadFile } from "@/services/file/uploadFile";
+import { formatBeijing } from "@/lib/serverTime";
 
 const MAX_PDF_BYTES = 20 * 1024 * 1024;
 const MAX_ATTACHMENTS = 5;
@@ -61,7 +62,7 @@ export default function ContestEditorialEditPage() {
       setAttachments(editorial.attachments.map((a) => ({ ...a })));
       const after = parseTime(editorial.visible_after ?? undefined);
       setCustomTime(!!after);
-      setVisibleAfter(after ? format(after, "yyyy-MM-dd'T'HH:mm") : "");
+      setVisibleAfter(after ? formatBeijing(after, "yyyy-MM-dd'T'HH:mm") : "");
     } else {
       setTitle(detail?.title ? `${detail.title} 题解` : "题解");
     }
