@@ -30,9 +30,11 @@ export const hms = (seconds: number) => {
   return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 };
 
+/** 后端 LocalDateTime 不带时区，实际是北京时间；不补的话非 UTC+8 的浏览器会算错倒计时 */
 export const parseTime = (value?: string) => {
   if (!value) return null;
-  const d = parseISO(value);
+  const zoned = value.includes("T") && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}+08:00` : value;
+  const d = parseISO(zoned);
   return isValid(d) ? d : null;
 };
 
