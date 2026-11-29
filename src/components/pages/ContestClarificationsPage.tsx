@@ -22,11 +22,12 @@ import {
 } from "@/services/Contest/notices";
 import type { ContestClarification } from "@/models/contest";
 import { cn } from "@/lib/utils";
+import { formatBeijing } from "@/lib/serverTime";
 
 
 const when = (v?: string) => {
   const d = parseTime(v);
-  return d ? format(d, "MM-dd HH:mm") : "";
+  return d ? formatBeijing(d, "MM-dd HH:mm") : "";
 };
 
 const QUICK_REPLIES = [

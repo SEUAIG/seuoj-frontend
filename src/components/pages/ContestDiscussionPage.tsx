@@ -15,10 +15,11 @@ import useQueryToGetContestDetail from "@/hooks/useQueryToGetContestDetail";
 import { getContestDiscussion, openEditorialAttachment } from "@/services/Contest/discussion";
 import type { ContestEditorial } from "@/models/contest";
 import { cn } from "@/lib/utils";
+import { formatBeijing } from "@/lib/serverTime";
 
 const fmt = (s?: string | null) => {
   const d = parseTime(s ?? undefined);
-  return d ? format(d, "yyyy-MM-dd HH:mm") : "";
+  return d ? formatBeijing(d, "yyyy-MM-dd HH:mm") : "";
 };
 
 /** 管理者看到的状态说明：选手此刻能不能看到、什么时候能看到 */

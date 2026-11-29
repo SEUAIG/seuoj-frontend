@@ -16,15 +16,17 @@ import SkipSubmissionsDialog from "@/components/bussiness/SkipSubmissionsDialog"
 import { skipContestSubmissions } from "@/services/Submission/skipSubmissions";
 import RejudgeDialog from "@/components/bussiness/RejudgeDialog";
 import { rejudgeInContest } from "@/services/Submission/rejudge";
+import { beijingNow, toBeijingWall } from "@/lib/serverTime";
 
 const SIZE = 30;
 const TH = "whitespace-nowrap px-2.5 pb-2 pt-3 text-left text-xs font-medium text-slate-500";
 const TD = "whitespace-nowrap border-t border-slate-100 px-2.5 py-3 align-middle";
 
 function when(value: string) {
-  const d = parseTime(value);
-  if (!d) return value;
-  return isSameDay(d, new Date()) ? format(d, "HH:mm:ss") : format(d, "MM-dd HH:mm");
+  const t = parseTime(value);
+  if (!t) return value;
+  const d = toBeijingWall(t);
+  return isSameDay(d, beijingNow()) ? format(d, "HH:mm:ss") : format(d, "MM-dd HH:mm");
 }
 
 export default function ContestSubmissionListPage() {

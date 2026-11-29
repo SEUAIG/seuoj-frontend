@@ -14,6 +14,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { banUsers, unbanUsers } from "@/services/user/banUsers";
+import { fromBeijingWall, toServerString } from "@/lib/serverTime";
 
 export interface BanTargetUser {
     user_id: number;
@@ -33,15 +34,6 @@ const DURATIONS = [
 type DurationKey = (typeof DURATIONS)[number]["key"];
 
 const MAX_BATCH = 500;
-
-function pad(n: number) {
-    return String(n).padStart(2, "0");
-}
-
-/** 后端按本地时间（东八区）解析，这里也按浏览器本地时间拼，不带时区 */
-function toLocalDateTime(date: Date) {
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
-}
 
 export function parseUsernames(text: string) {
     const seen = new Set<string>();
@@ -90,12 +82,13 @@ export default function UserBanDialog({ open, mode, users, allowUsernames, onOpe
         if (duration === "forever") return null;
         if (duration === "custom") {
             if (!customUntil) return undefined;
-            const date = new Date(customUntil);
+            // 输入框里填的是北京时间
+            const date = fromBeijingWall(new Date(customUntil));
             if (Number.isNaN(date.getTime()) || date.getTime() <= Date.now()) return undefined;
-            return toLocalDateTime(date);
+            return toServerString(date);
         }
         const days = DURATIONS.find((d) => d.key === duration)?.days ?? 1;
-        return toLocalDateTime(new Date(Date.now() + days * 24 * 3600 * 1000));
+        return toServerString(new Date(Date.now() + days * 24 * 3600 * 1000));
     };
 
     const submit = async () => {

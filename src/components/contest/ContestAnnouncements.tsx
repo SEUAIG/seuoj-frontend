@@ -16,10 +16,11 @@ import type { ContestAnnouncement } from "@/models/contest";
 import { cn } from "@/lib/utils";
 import { parseTime } from "./contestKit";
 import { announcementKey, useContestNotices, useSeen } from "./noticeKit";
+import { formatBeijing } from "@/lib/serverTime";
 
 const when = (a: ContestAnnouncement) => {
   const d = parseTime(a.created_at);
-  return d ? format(d, "MM-dd HH:mm") : "";
+  return d ? formatBeijing(d, "MM-dd HH:mm") : "";
 };
 
 function Editor({

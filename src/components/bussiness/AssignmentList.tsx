@@ -27,13 +27,15 @@ import {
   type AssignmentPageItem,
 } from "@/services/Assignment/getAssignmentPage";
 import { deleteAssignment } from "@/services/Assignment/deleteAssignment";
+import { parseServerTime } from "@/lib/serverTime";
 
 function computeDisplayStatus(status: string, visibleFrom?: string | null, visibleTo?: string | null, deadline?: string | null): string {
   if (status === "DRAFT") return "DRAFT";
-  const now = new Date();
-  if (visibleFrom && now < new Date(visibleFrom)) return "NOT_OPEN";
-  if (visibleTo && now > new Date(visibleTo)) return "CLOSED";
-  if (deadline && now > new Date(deadline)) return "DEADLINE_PASSED";
+  const now = Date.now();
+  const at = (v: string) => parseServerTime(v)?.getTime() ?? NaN;
+  if (visibleFrom && now < at(visibleFrom)) return "NOT_OPEN";
+  if (visibleTo && now > at(visibleTo)) return "CLOSED";
+  if (deadline && now > at(deadline)) return "DEADLINE_PASSED";
   return "PUBLISHED";
 }
 

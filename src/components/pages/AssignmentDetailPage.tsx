@@ -62,13 +62,15 @@ import AssignmentIntroEditorDialog from "../bussiness/AssignmentIntroEditorDialo
 import AssignmentEditDialog from "../bussiness/AssignmentEditDialog";
 import SortListTable from "../common/SortListTable";
 import SubmissionListPanel from "../bussiness/SubmissionListPanel";
+import { parseServerTime } from "@/lib/serverTime";
 
 function computeDisplayStatus(status: string, visibleFrom?: string | null, visibleTo?: string | null, deadline?: string | null): string {
   if (status === "DRAFT") return "DRAFT";
-  const now = new Date();
-  if (visibleFrom && now < new Date(visibleFrom)) return "NOT_OPEN";
-  if (visibleTo && now > new Date(visibleTo)) return "CLOSED";
-  if (deadline && now > new Date(deadline)) return "DEADLINE_PASSED";
+  const now = Date.now();
+  const at = (v: string) => parseServerTime(v)?.getTime() ?? NaN;
+  if (visibleFrom && now < at(visibleFrom)) return "NOT_OPEN";
+  if (visibleTo && now > at(visibleTo)) return "CLOSED";
+  if (deadline && now > at(deadline)) return "DEADLINE_PASSED";
   return "PUBLISHED";
 }
 

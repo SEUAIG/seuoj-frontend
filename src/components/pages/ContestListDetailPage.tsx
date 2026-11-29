@@ -40,6 +40,7 @@ import { registerContest, unregisterContest } from "@/services/Contest/registerC
 import { deleteContest } from "@/services/Contest/deleteContest";
 import type { ContestRuleType, ContestStandingsScoreDetail, ContestStatus } from "@/models/contest";
 import { cn } from "@/lib/utils";
+import { toBeijingWall } from "@/lib/serverTime";
 
 const DOT: Record<ContestStatus, string> = {
   NOT_STARTED: "bg-blue-600",
@@ -97,8 +98,10 @@ function MyCell({ d, rule }: { d?: ContestStandingsScoreDetail; rule?: ContestRu
   );
 }
 
-function timeRange(start: Date | null, end: Date | null) {
-  if (!start || !end) return "";
+function timeRange(startAt: Date | null, endAt: Date | null) {
+  if (!startAt || !endAt) return "";
+  const start = toBeijingWall(startAt);
+  const end = toBeijingWall(endAt);
   const day = format(start, "yyyy 年 M 月 d 日");
   return isSameDay(start, end)
     ? `${day}\u3000${format(start, "HH:mm")} — ${format(end, "HH:mm")}`
